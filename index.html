@@ -1,0 +1,113 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>SMART CAMPUS</h1>
+    <p>Attendance & Leave Management System</p>
+</header>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="container">
+    <h2>Login Portal</h2>
+    <p>Select your account to continue.</p>
+
+    <h3>Student Login</h3>
+    <div id="studentLoginButtons" class="student-grid"></div>
+
+    <h3>Admin Login</h3>
+    <button onclick="adminLogin()">Login as Admin</button>
+</section>
+
+<!-- STUDENT DASHBOARD -->
+<section id="studentPage" class="container hidden">
+    <h2>Student Dashboard</h2>
+    <h3 id="welcomeStudent"></h3>
+
+    <button onclick="markAttendance()">
+        Mark Today's Attendance
+    </button>
+
+    <h3>Apply for Leave</h3>
+
+    <form id="leaveForm">
+        <label>From Date</label>
+        <input type="date" id="fromDate" required>
+
+        <label>To Date</label>
+        <input type="date" id="toDate" required>
+
+        <label>Reason for Leave</label>
+        <textarea id="leaveReason"
+            placeholder="Enter your reason" required></textarea>
+
+        <button type="submit">Submit Leave Request</button>
+    </form>
+
+    <h3>My Attendance History</h3>
+    <div id="studentAttendance"></div>
+
+    <h3>My Leave Requests</h3>
+    <div id="studentLeaves"></div>
+
+    <button onclick="logout()">Logout</button>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPage" class="container hidden">
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, Administrator!</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">10</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Present Today</h3>
+            <p id="presentCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Leaves</h3>
+            <p id="pendingCount">0</p>
+        </div>
+    </div>
+
+    <h3>Student Attendance Details</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Today's Attendance</th>
+                    <th>Total Present</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+    </div>
+
+    <h3>Student Leave Requests</h3>
+    <div id="adminLeaveRequests"></div>
+
+    <button onclick="logout()">Logout</button>
+</section>
+
+<footer>
+    <p>© 2026 Smart Campus Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
